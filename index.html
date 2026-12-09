@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Wellbeing Hub</title>
+  <meta name="description" content="Local health and wellbeing services, events and support for all residents.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- WCAG 2.4.1: skip link lets keyboard users bypass navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Community Wellbeing Hub, home">
+        <span class="brand-mark" aria-hidden="true">♥</span>
+        <span>Community Wellbeing Hub</span>
+      </a>
+
+      <!-- Hamburger menu for mobile (aria-expanded keeps screen readers informed) -->
+      <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="menu-label">Menu</span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#book">Book</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container tools" role="group" aria-label="Display options">
+      <span>Text size:</span>
+      <button type="button" data-size="small" aria-label="Smaller text">A−</button>
+      <button type="button" data-size="normal" aria-label="Normal text">A</button>
+      <button type="button" data-size="large" aria-label="Larger text">A+</button>
+      <button type="button" id="contrast-toggle" aria-pressed="false">High contrast</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- HOME -->
+    <section id="home" class="view" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="container">
+          <h1 id="home-title" tabindex="-1">Support for your health and wellbeing, close to home</h1>
+          <p class="lead">The Community Wellbeing Hub brings local health services, activities and support networks together in one place. Everyone is welcome.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#services">Find a service</a>
+            <a class="btn btn-secondary" href="#events">See what's on</a>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <h2>What would you like to do?</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Find support</h3>
+            <p>Browse mental health, physical activity and family support services.</p>
+            <a href="#services" class="card-link">Explore services<span class="sr-only"> directory</span> →</a>
+          </article>
+          <article class="card">
+            <h3>Join an event</h3>
+            <p>Workshops, walking groups, coffee mornings and more, free or low cost.</p>
+            <a href="#events" class="card-link">View events →</a>
+          </article>
+          <article class="card">
+            <h3>Book a place</h3>
+            <p>Reserve your spot in three simple steps. No account needed.</p>
+            <a href="#book" class="card-link">Start booking →</a>
+          </article>
+          <article class="card">
+            <h3>Need to talk?</h3>
+            <p>Our friendly team can help you find the right support.</p>
+            <a href="#contact" class="card-link">Contact us →</a>
+          </article>
+        </div>
+
+        <aside class="notice" role="note">
+          <strong>In an emergency</strong> call <strong>999</strong>. For urgent mental health support call <strong>111</strong> (option 2, where available) or contact Samaritans free on <strong>116 123</strong>.
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES: accordion directory -->
+    <section id="services" class="view" aria-labelledby="services-title" hidden>
+      <div class="container">
+        <h1 id="services-title" tabindex="-1">Service directory</h1>
+        <p class="lead">Select a category to see the services available. You can open more than one at a time.</p>
+        <div class="btn-row small">
+          <button type="button" class="btn btn-secondary" id="expand-all">Expand all</button>
+          <button type="button" class="btn btn-secondary" id="collapse-all">Collapse all</button>
+        </div>
+        <div id="service-accordion" class="accordion"></div>
+      </div>
+    </section>
+
+    <!-- EVENTS: filterable listing -->
+    <section id="events" class="view" aria-labelledby="events-title" hidden>
+      <div class="container">
+        <h1 id="events-title" tabindex="-1">Events and workshops</h1>
+        <p class="lead">Filter by type or choose a date to find activities that suit you.</p>
+
+        <form class="filters" id="event-filters" aria-label="Filter events">
+          <div class="field">
+            <label for="filter-cat">Event type</label>
+            <select id="filter-cat">
+              <option value="all">All types</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-date">From date</label>
+            <input type="date" id="filter-date">
+          </div>
+          <button type="reset" class="btn btn-secondary" id="filter-reset">Clear filters</button>
+        </form>
+
+        <p id="event-count" class="status" role="status" aria-live="polite"></p>
+        <ul id="event-list" class="event-list"></ul>
+      </div>
+    </section>
+
+    <!-- BOOKING: wizard -->
+    <section id="book" class="view" aria-labelledby="book-title" hidden>
+      <div class="container narrow">
+        <h1 id="book-title" tabindex="-1">Book or register for an event</h1>
+        <ol class="steps" id="step-indicator" aria-label="Booking progress">
+          <li data-step="1">Choose event</li>
+          <li data-step="2">Your details</li>
+          <li data-step="3">Review &amp; confirm</li>
+        </ol>
+
+        <div id="form-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+        <form id="booking-form" novalidate>
+          <fieldset class="step" data-step="1">
+            <legend>Step 1 of 3: Choose an event</legend>
+            <div class="field">
+              <label for="b-event">Event <span class="req" aria-hidden="true">*</span></label>
+              <select id="b-event" required aria-describedby="b-event-err">
+                <option value="">Please select…</option>
+              </select>
+              <p class="error" id="b-event-err"></p>
+            </div>
+            <div class="field">
+              <label for="b-guests">Number of places <span class="req" aria-hidden="true">*</span></label>
+              <input type="number" id="b-guests" min="1" max="6" value="1" required aria-describedby="b-guests-hint b-guests-err">
+              <p class="hint" id="b-guests-hint">Between 1 and 6 places.</p>
+              <p class="error" id="b-guests-err"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" hidden>
+            <legend>Step 2 of 3: Your details</legend>
+            <div class="field">
+              <label for="b-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="b-name" autocomplete="name" required aria-describedby="b-name-err">
+              <p class="error" id="b-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="b-email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="b-email" autocomplete="email" required aria-describedby="b-email-err">
+              <p class="error" id="b-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone number (optional)</label>
+              <input type="tel" id="b-phone" autocomplete="tel" aria-describedby="b-phone-err">
+              <p class="error" id="b-phone-err"></p>
+            </div>
+            <div class="field">
+              <label for="b-access">Access or support needs (optional)</label>
+              <textarea id="b-access" rows="3" aria-describedby="b-access-hint"></textarea>
+              <p class="hint" id="b-access-hint">For example wheelchair access, large print or an interpreter.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3" hidden>
+            <legend>Step 3 of 3: Review and confirm</legend>
+            <dl id="review" class="review"></dl>
+            <div class="field check">
+              <input type="checkbox" id="b-consent" required aria-describedby="b-consent-err">
+              <label for="b-consent">I agree to the hub storing my details to manage this booking. <span class="req" aria-hidden="true">*</span></label>
+              <p class="error" id="b-consent-err"></p>
+            </div>
+          </fieldset>
+
+          <div class="btn-row wizard-nav">
+            <button type="button" class="btn btn-secondary" id="btn-back" hidden>← Back</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Next →</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit" hidden>Confirm booking</button>
+          </div>
+          <p class="hint">Fields marked * are required.</p>
+        </form>
+
+        <div id="confirmation" class="success" role="status" tabindex="-1" hidden>
+          <h2>Booking confirmed</h2>
+          <p id="confirm-text"></p>
+          <p class="hint">This is a prototype: no email is actually sent.</p>
+          <a class="btn btn-primary" href="#events">Back to events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="view" aria-labelledby="news-title" hidden>
+      <div class="container">
+        <h1 id="news-title" tabindex="-1">Community news and success stories</h1>
+        <div id="news-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="view" aria-labelledby="contact-title" hidden>
+      <div class="container narrow">
+        <h1 id="contact-title" tabindex="-1">Contact us</h1>
+        <p class="lead">Questions, feedback or not sure where to start? We're happy to help.</p>
+        <ul class="contact-list">
+          <li><strong>Phone:</strong> 0300 000 0000 (Mon–Fri, 9am–5pm)</li>
+          <li><strong>Email:</strong> hello@wellbeinghub.example</li>
+          <li><strong>Visit:</strong> 1 Example Street, Your Town (step-free access)</li>
+        </ul>
+
+        <div id="contact-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="c-name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="c-name" autocomplete="name" required aria-describedby="c-name-err">
+            <p class="error" id="c-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="c-email">Email address <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="c-email" autocomplete="email" required aria-describedby="c-email-err">
+            <p class="error" id="c-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="c-topic">What is your message about?</label>
+            <select id="c-topic">
+              <option>General enquiry</option>
+              <option>Finding a service</option>
+              <option>Booking help</option>
+              <option>Accessibility or feedback</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="c-msg" rows="5" required aria-describedby="c-msg-err"></textarea>
+            <p class="error" id="c-msg-err"></p>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+        <div id="contact-success" class="success" role="status" tabindex="-1" hidden>
+          <h2>Thank you</h2>
+          <p>Your message has been received. We aim to reply within two working days. (Prototype: nothing is actually sent.)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Community Wellbeing Hub. Prototype created for module 505IT.</p>
+      <p><a href="#contact">Accessibility feedback</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
