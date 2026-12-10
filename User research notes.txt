@@ -1,0 +1,25 @@
+Persona 1 — Dorothy, 68
+Age / status		68, recently retired
+Device 			Tablet at home; sometimes phone with large text
+Digital skill		Low–medium. Uses video calls. Avoids long forms. Worries about clicking the wrong thing
+Context			Lonely after retirement. Wants company, lunch club, bereavement / talking support
+Goals			Find a service near her; book one place without creating an account; read success stories so it feels safe
+Frustrations		Tiny buttons, jargon, hidden menus, long forms, pop-ups, “you must register”
+Needs from the hub	Big targets (48–56px), plain English, short steps, visible Back, confirmation in simple words, phone number if she gets stuck
+Quote			“I just want to book the lunch club without filling in ten boxes.”
+
+Design implications (write this in the portfolio): large Menu, Book at the top of the card, 3-step wizard not one long form, accordion so she is not faced with a huge list, help line with phone on the booking page.
+
+Persona 2 — Aisha, 19
+Age / status		19, student, exam period
+Device			Smartphone only, on the bus / in halls
+Digital skill		High. Expects apps to be fast
+Context			Stressed, wants mental-health drop-in or a workshop. Does not want to register or give a phone number
+Goals			Find a service in under a minute; book on the phone; stay anonymous if she can
+Frustrations		Slow pages, forced accounts, tiny calendar widgets, content hidden behind too many taps
+Needs from the hub	Cards she can scan, hamburger under 900px, optional phone field, no login, filter events by type
+Quote			“If I have to make an account I’m leaving.”
+Design implications: card grid on home, optional phone, 3 short steps, native date filter not a custom calendar, hamburger on mobile.
+
+
+i used ai to create hypothetical two users which i will use to create UI accordingly 

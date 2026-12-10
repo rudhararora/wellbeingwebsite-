@@ -1,0 +1,32 @@
+Persona 1: Dorothy, 68
+Name and age: Dorothy, 68
+Her problem: she feels lonely since retiring and wants to join a group
+Her tech skill: low; she uses a tablet for video calls with family only
+What she needs: big buttons, easy words, no tricky steps
+What annoys her: tiny text and long forms
+
+Scenario:
+Dorothy hears about the Community Wellbeing Hub from her neighbour. On her tablet she opens the website and sees a clear heading and four large buttons on the homepage. She taps Join an event and sees the list of events with a short description of each. She finds "Coffee and conversation" and taps Book. The booking form has only three steps, with one small task on each. She makes a typing mistake in her email address, and a message tells her exactly how to fix it. She sees a confirmation with a reference number. She had the text-size button set to A+, so she read every step comfortably.
+
+Design response:
+
+Large buttons and text → card layout, 48px-tall buttons, A+ text-size control
+Simple words → short headings and plain language
+No tricky steps → three-step booking wizard
+Mistakes handled kindly → clear error messages
+Persona 2: Aisha, 19
+Name and age: Aisha, 19
+Her problem: she feels stressed and anxious about university exams and wants support without telling everyone
+Her tech skill: high; she does almost everything on her phone
+What she needs: a fast, private way to find mental health help and book a session on her phone
+What annoys her: slow pages, menus that are hard to use on a small screen, and having to create an account
+
+Scenario:
+Aisha is on the bus to university and wants to find mental health support before her exams. She opens the website on her phone and taps the Menu button, where she easily finds Services. She taps Mental health in the directory to expand it and sees "Talking Therapies drop-in" with the times. She also spots "Managing stress workshop" in the events list. She filters by Mental health, taps Book, and completes the form in under two minutes with no account needed. She finishes before her stop.
+
+Design response:
+
+Phone-first → responsive layout and hamburger menu
+Quick access to services → accordion directory grouped by category
+Easy to find the right event → filter by event type
+Privacy and speed → no login needed, short form, optional fields
